@@ -4,6 +4,7 @@ import type {
   ComponentKey,
   HeadingProps,
   HtmlString,
+  ImageLinkedProps,
   ImageProps,
   LinkProps,
   ListProps,
@@ -31,6 +32,11 @@ describe('public API', () => {
     expectTypeOf<HeadingProps>().toEqualTypeOf<{ content: string }>();
     expectTypeOf<ListProps>().toEqualTypeOf<{ content: string }>();
     expectTypeOf<ImageProps>().toEqualTypeOf<{ src: string; altText?: string }>();
+    expectTypeOf<ImageLinkedProps>().toEqualTypeOf<{
+      src: string;
+      altText?: string;
+      href?: string;
+    }>();
     expectTypeOf<ParagraphUpdatedProps>().toEqualTypeOf<{
       content: string;
       src: string;

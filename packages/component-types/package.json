@@ -1,7 +1,7 @@
 {
   "name": "@llazyemail/component-types",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
+  "private": false,
   "description": "Shared email component prop types. No renderer, no host imports.",
   "type": "module",
   "types": "./src/index.ts",
