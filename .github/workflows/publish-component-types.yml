@@ -1,0 +1,39 @@
+name: Publish component-types
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/component-types/**'
+      - '.github/workflows/publish-component-types.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-component-types
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish @llazyemail/component-types
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com/
+          scope: '@llazyemail'
+      - name: Publish if this version is new
+        working-directory: packages/component-types
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "@llazyemail/component-types@${VERSION}" version >/dev/null 2>&1; then
+            echo "Version ${VERSION} is already published"
+          else
+            npm publish
+          fi
